@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сейф: менеджер паролей</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Сейф</h1>
+  <p>Менеджер паролей с шифрованием на стороне клиента. Данные шифруются в вашем браузере и никуда не отправляются.</p>
+</header>
+<main>
+  <section id="auth">
+    <h2 id="authTitle">Создайте хранилище</h2>
+    <form id="authForm">
+      <label>Мастер-пароль<input type="password" id="master" required autocomplete="off"></label>
+      <label id="repeatBox">Повторите пароль<input type="password" id="repeat" autocomplete="off"></label>
+      <button id="authBtn">Создать хранилище</button>
+    </form>
+    <p class="hint">Мастер-пароль не сохраняется. Если забыть его, восстановить записи невозможно.</p>
+    <button type="button" class="link danger" id="reset" hidden>Удалить хранилище</button>
+  </section>
+
+  <section id="vault" hidden>
+    <div class="row"><h2>Мои пароли</h2><button id="lock" class="alt">Заблокировать</button></div>
+    <form id="addForm">
+      <label>Сайт<input id="site" required></label>
+      <label>Логин<input id="login" required></label>
+      <label>Пароль<input id="pass" required autocomplete="off"></label>
+      <label>Длина нового пароля: <output id="lenOut">16</output><input type="range" id="len" min="8" max="40" value="16"></label>
+      <div class="row"><button type="button" class="alt" id="gen">Сгенерировать</button><button>Сохранить запись</button></div>
+    </form>
+    <input id="search" type="search" placeholder="Поиск по сайту или логину" aria-label="Поиск">
+    <ul id="list"></ul>
+  </section>
+
+  <p id="status" role="status"></p>
+
+  <section>
+    <h2>Что реально хранится</h2>
+    <p class="hint">Это всё, что увидит тот, кто получит доступ к хранилищу браузера.</p>
+    <pre id="cipher">Пока пусто</pre>
+  </section>
+
+  <section>
+    <h2>Как это работает</h2>
+    <ol>
+      <li>Из мастер-пароля и случайной соли PBKDF2-SHA-256 (600 000 итераций) получает ключ.</li>
+      <li>AES-256-GCM шифрует все записи со случайным вектором (IV) при каждом сохранении.</li>
+      <li>В localStorage попадают только соль, IV и шифртекст.</li>
+    </ol>
+    <p class="hint">Учебный проект. Для настоящих паролей используйте проверенный менеджер: вредоносное расширение или подменённый код страницы могут прочитать данные до шифрования.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
